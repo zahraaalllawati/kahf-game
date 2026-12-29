@@ -57,13 +57,13 @@ body[data-view=intro] .game,body[data-view=game] .intro{display:none}
   <div class="card">
     <div class="cart"><i></i>سورة الكهف<i></i></div>
     <h1>رتّب الآيات</h1>
-    <p class="lead">خمس آيات من سورة الكهف مقطّعة إلى أجزاء، وهي نفسها لكل فريق. ركّب كل آية بترتيبها الصحيح قبل أن ينتهي الوقت.</p>
+    <p class="lead">خمس آيات من سورة الكهف، كل آية مقطّعة إلى جزأين، وهي نفسها لكل فريق. ركّب كل آية بترتيبها الصحيح قبل أن ينتهي الوقت.</p>
     <div class="demo" aria-hidden="true">
       <div class="drow"><span class="rn">١</span><span class="piece">وَإِنَّا لَجَـٰعِلُونَ مَا عَلَیۡهَا</span><span class="slot act"><span class="piece size">صَعِیدࣰا جُرُزًا</span><span class="piece fly">صَعِیدࣰا جُرُزًا</span></span></div>
     </div>
     <ul class="how">
-      <li><svg viewBox="0 0 24 24"><rect x="3" y="4" width="11" height="7" rx="2"/><rect x="10" y="13" width="11" height="7" rx="2"/><path d="M17 7h3M4 17h3"/></svg><span>ركّب كل آية من أجزائها بالترتيب الصحيح في سطر واحد. ترتيب الآيات بين السطور غير مهم.</span></li>
-      <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/></svg><span>المس السطر لتختاره ثم المس القطع فتنزل فيه بالترتيب، أو اسحب القطعة إلى أي سطر. المسها مرة ثانية لترجعها.</span></li>
+      <li><svg viewBox="0 0 24 24"><rect x="3" y="4" width="11" height="7" rx="2"/><rect x="10" y="13" width="11" height="7" rx="2"/><path d="M17 7h3M4 17h3"/></svg><span>ركّب كل آية من جزأيها بالترتيب الصحيح في سطر واحد. ترتيب الآيات بين السطور غير مهم.</span></li>
+      <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/></svg><span>المس القطعة فتنزل في الخانة المضيئة، أو اسحبها إلى أي سطر. المسها مرة ثانية لترجعها.</span></li>
       <li><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>عندك <b>٩٠ ثانية</b>. بعد ما تنزّل كل القطع اضغط «تحقّق» لتظهر النتيجة من ٥.</span></li>
     </ul>
     <button class="go" data-act="start">ابدأ التحدي</button>
@@ -96,9 +96,7 @@ body[data-view=intro] .game,body[data-view=game] .intro{display:none}
 .row.ok .rn{background:var(--ok);border-color:var(--ok);color:#fff}.row.bad .rn{background:var(--bad);border-color:var(--bad);color:#fff}
 .slots{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .slot{display:flex;max-width:100%;min-height:calc(var(--q)*1.9 + 4px);min-width:calc(var(--q)*4.2);border:2px dashed var(--edge);border-radius:13px;transition:border-color .2s,background-color .2s}
-.slot.add{min-width:calc(var(--q)*2.3);display:grid;place-items:center;color:var(--edge);cursor:pointer}
-.slot.add::before{content:"+";font:600 calc(var(--q)*1.1)/1 "Readex Pro",sans-serif}
-.slot.add.empty{min-width:min(100%,calc(var(--q)*10))}
+.slot.add{min-width:min(44%,calc(var(--q)*6));cursor:pointer}
 .row.act{background:#e0bb6217;border-radius:14px}
 .row.act .rn{background:var(--gold);border-color:var(--gold);color:var(--page)}
 body[data-phase=play] .row{cursor:pointer}
@@ -152,7 +150,7 @@ body[data-phase=done] .piece{cursor:default}
   </header>
   <main class="stage">
     <section class="page" aria-label="لوحة الآيات">
-      <p class="hint">كل آية في سطر، والآيات بأي ترتيب. المس السطر لتختاره.</p>
+      <p class="hint">كل آية في سطر، والآيات بأي ترتيب</p>
       <div id="board"></div>
     </section>
     <aside class="tray" aria-label="القطع">
@@ -215,7 +213,7 @@ body[data-phase=done] .piece{cursor:default}
 </div>
 <canvas id="fx" hidden></canvas>
 
-<script type="application/json" id="data">{"verses":{"10":["إِذۡ أَوَى ٱلۡفِتۡیَةُ إِلَى ٱلۡكَهۡفِ","فَقَالُوا۟ رَبَّنَاۤ ءَاتِنَا مِن لَّدُنكَ رَحۡمَةࣰ","وَهَیِّئۡ لَنَا مِنۡ أَمۡرِنَا رَشَدࣰا"],"46":["ٱلۡمَالُ وَٱلۡبَنُونَ زِینَةُ ٱلۡحَیَوٰةِ ٱلدُّنۡیَاۖ","وَٱلۡبَـٰقِیَـٰتُ ٱلصَّـٰلِحَـٰتُ","خَیۡرٌ عِندَ رَبِّكَ ثَوَابࣰا وَخَیۡرٌ أَمَلࣰا"],"66":["قَالَ لَهُۥ مُوسَىٰ هَلۡ أَتَّبِعُكَ","عَلَىٰۤ أَن تُعَلِّمَنِ مِمَّا عُلِّمۡتَ رُشۡدࣰا"],"84":["إِنَّا مَكَّنَّا لَهُۥ فِی ٱلۡأَرۡضِ","وَءَاتَیۡنَـٰهُ مِن كُلِّ شَیۡءࣲ سَبَبࣰا"],"109":["قُل لَّوۡ كَانَ ٱلۡبَحۡرُ مِدَادࣰا لِّكَلِمَـٰتِ رَبِّی","لَنَفِدَ ٱلۡبَحۡرُ قَبۡلَ أَن تَنفَدَ كَلِمَـٰتُ رَبِّی","وَلَوۡ جِئۡنَا بِمِثۡلِهِۦ مَدَدࣰا"]},"order":[[84,1],[66,1],[109,2],[10,0],[46,0],[109,0],[46,1],[66,0],[109,1],[10,2],[84,0],[10,1],[46,2]]}</script>
+<script type="application/json" id="data">{"verses":{"10":["إِذۡ أَوَى ٱلۡفِتۡیَةُ إِلَى ٱلۡكَهۡفِ","فَقَالُوا۟ رَبَّنَاۤ ءَاتِنَا مِن لَّدُنكَ رَحۡمَةࣰ وَهَیِّئۡ لَنَا مِنۡ أَمۡرِنَا رَشَدࣰا"],"46":["ٱلۡمَالُ وَٱلۡبَنُونَ زِینَةُ ٱلۡحَیَوٰةِ ٱلدُّنۡیَاۖ","وَٱلۡبَـٰقِیَـٰتُ ٱلصَّـٰلِحَـٰتُ خَیۡرٌ عِندَ رَبِّكَ ثَوَابࣰا وَخَیۡرٌ أَمَلࣰا"],"66":["قَالَ لَهُۥ مُوسَىٰ هَلۡ أَتَّبِعُكَ","عَلَىٰۤ أَن تُعَلِّمَنِ مِمَّا عُلِّمۡتَ رُشۡدࣰا"],"84":["إِنَّا مَكَّنَّا لَهُۥ فِی ٱلۡأَرۡضِ","وَءَاتَیۡنَـٰهُ مِن كُلِّ شَیۡءࣲ سَبَبࣰا"],"109":["قُل لَّوۡ كَانَ ٱلۡبَحۡرُ مِدَادࣰا لِّكَلِمَـٰتِ رَبِّی","لَنَفِدَ ٱلۡبَحۡرُ قَبۡلَ أَن تَنفَدَ كَلِمَـٰتُ رَبِّی وَلَوۡ جِئۡنَا بِمِثۡلِهِۦ مَدَدࣰا"]},"order":[[109,0],[10,0],[46,0],[84,1],[10,1],[66,0],[46,1],[66,1],[84,0],[109,1]]}</script>
 <script>
 {
 const D = JSON.parse(document.getElementById('data').textContent);
@@ -279,7 +277,7 @@ function show(view) { document.body.dataset.view = view; scrollTo(0, 0); }
 const toIntro = () => show('intro');
 
 /* ---------- game state: five free rows; any verse may go in any row ---------- */
-const MAXP = 3; // the longest verse has three parts
+const MAXP = 2; // every verse is cut into two parts
 function newGame() {
   // every team gets the same five verses with the pieces in the same order, so all teams have equal chances
   const verses = Object.keys(D.verses).map(Number).sort((a, b) => a - b).map(v => ({v, parts: D.verses[v]}));
@@ -303,7 +301,9 @@ function render(fly) {
   const play = G.phase === 'play', res = G.result, n = missing();
   board.innerHTML = G.rows.map((row, r) => {
     const act = play && n > 0 && G.active === r, k = res ? res[r] : -1;
-    const add = !res && n > 0 && row.length < MAXP ?`<div class="slot add${row.length ? '' : ' empty'}${act ? ' act' : ''}" data-r="${r}" role="button" tabindex="0" aria-label="السطر ${AR(r + 1)}"></div>` : '';
+    let add = '';
+    if (!res && n > 0) for (let i = row.length; i < MAXP; i++)
+      add += i === row.length ? `<div class="slot add${act ? ' act' : ''}" data-r="${r}" role="button" tabindex="0" aria-label="السطر ${AR(r + 1)}"></div>` : '<div class="slot add" aria-hidden="true"></div>';
     const end = k > -1 ? `<span class="end">&#x06DD;${AR(G.verses[k].v)}</span>` : '';
     const fx = res && G.reveal && k < 0 && G.fix[r] > -1 ? G.verses[G.fix[r]] : null;
     const fix = fx ? `<p class="fix"><span>الآية الصحيحة:</span>${esc(fx.parts.join(' '))} <span class="end">&#x06DD;${AR(fx.v)}</span></p>` : '';
